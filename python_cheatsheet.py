@@ -79,6 +79,19 @@ s[0], s[-1]       # -> ('h', 'd')
 s[0:5]            # -> 'hello'      slice [start, end)
 s[6:]             # -> 'world'
 s[::-1]           # -> 'dlrow olleh' reverse
+
+# How [] works (same syntax for lists):
+#   s[i]          one character; index starts at 0, negatives count from the
+#                 end, so s[-1] is the last char. Out of range -> IndexError.
+#   s[a:b]        slice from a up to but NOT including b, i.e. [a, b).
+#                 s[0:5] is indexes 0..4 -> 'hello'
+#   omit a/b      s[:5] -> 'hello' (from start), s[6:] -> 'world' (to end)
+#   negatives     s[-5:] -> 'world' (last 5 chars)
+#   s[a:b:step]   step size: s[::2] -> 'hlowrd' (every 2nd char),
+#                 s[::-1] -> 'dlrow olleh' (step -1 walks backward = reverse)
+#   no errors     slices never raise: s[0:100] -> 'hello world'
+#   lists too     nums[1:3], nums[::-1] work the same way
+
 s.upper()         # -> 'HELLO WORLD'
 s.lower()
 s.split()         # -> ['hello', 'world']   split on whitespace
